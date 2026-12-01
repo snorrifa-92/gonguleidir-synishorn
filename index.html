@@ -3030,6 +3030,27 @@ h4{margin:16px 2px 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:
 .wday{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px}
 .wday .i{font-size:22px;margin:3px 0}.wday b{font-size:13px}.wday small{display:block;color:var(--muted)}
 .wmini{display:flex;align-items:center;gap:10px;background:#e8ebe3;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13.5px;cursor:pointer}
+/* Áhugaverðir staðir – spjald */
+.place{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px;cursor:pointer}
+.place .th{width:64px;height:64px;border-radius:9px;background:#dfe3d8 center/cover no-repeat;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px}
+.place small{color:var(--muted);display:block;font-size:12px;margin-top:2px}
+#sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1500;display:none}
+#sheetbg.show{display:block}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;z-index:1600;transform:translateY(105%);transition:transform .25s;box-shadow:0 -4px 20px rgba(0,0,0,.25);max-width:640px;margin:0 auto}
+#sheet.show{transform:none}
+#sheet .imgs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding:10px 10px 0}
+#sheet .imgs figure{margin:0;flex:0 0 88%;scroll-snap-align:center}
+#sheet .imgs figure:only-child{flex-basis:100%}
+#sheet .imgs img{width:100%;height:210px;object-fit:cover;border-radius:10px;display:block;background:#dfe3d8}
+#sheet figcaption{font-size:10.5px;color:var(--muted);padding:3px 2px 0}
+#sheet figcaption a{color:inherit}
+#sheet .noimg{height:150px;border-radius:10px;background:repeating-linear-gradient(45deg,#e6e9e0,#e6e9e0 10px,#eef0ea 10px,#eef0ea 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;flex:1}
+#sheet .bd{padding:12px 16px 22px}
+#sheet h2{margin:2px 0 2px;font-size:21px}
+#sheet .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+#sheet p{font-size:14.5px;line-height:1.5;margin:0 0 10px}
+#sheet .tip{background:#eef2e8;border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:12px}
+#sheet .x{position:sticky;top:8px;float:right;margin:8px 10px 0 0;background:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:18px;box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:2;cursor:pointer}
 </style>
 </head>
 <body>
@@ -3060,6 +3081,7 @@ h4{margin:16px 2px 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:
   </section>
   <section class="panel" id="thjonusta">
     <h4>Á svæðinu</h4><div id="poilist"></div>
+    <h4>Áhugaverðir staðir</h4><div id="places"></div>
     <h4>Í nágrenninu</h4><div id="near"></div>
     <h4>Neyðarnúmer</h4>
     <div class="poi" onclick="location.href='tel:112'"><div class="ico">🚑</div><div><b>112</b><small>Neyðarlínan – ýttu á ◎ á kortinu til að sjá hnitin þín</small></div></div>
@@ -3082,6 +3104,7 @@ h4{margin:16px 2px 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:
   </section>
 </main>
 <div id="toast"></div>
+<div id="sheetbg" onclick="closePlace()"></div><div id="sheet" role="dialog" aria-modal="true"></div>
 <script>
 const DATA={"trails": [{"id": "munadarneshringur", "name": "Munaðarnes- og Stóru-Grafarhringur", "km": 5.0, "measured": 4.53, "color": "#6f4757", "desc": "Stóri hringurinn um bæði löndin – um Stekkjarhól, norður fyrir byggðina og suður með Norðurá.", "coords": [[64.702539, -21.618957], [64.701897, -21.618783], [64.701514, -21.619291], [64.700426, -21.618984], [64.700219, -21.620628], [64.697652, -21.623863], [64.697399, -21.624855], [64.695799, -21.626341], [64.695541, -21.625579], [64.695811, -21.623285], [64.695687, -21.62265], [64.695509, -21.622862], [64.695254, -21.622252], [64.695056, -21.620538], [64.695414, -21.6178], [64.695154, -21.615952], [64.695495, -21.615407], [64.69626, -21.615474], [64.696411, -21.614806], [64.696813, -21.614536], [64.697254, -21.614575], [64.697529, -21.615737], [64.700578, -21.614194], [64.70139, -21.611143], [64.705729, -21.605696], [64.70627, -21.607249], [64.706145, -21.60804], [64.706535, -21.60825], [64.706727, -21.609168], [64.707381, -21.610002], [64.708623, -21.609893], [64.709309, -21.612122], [64.708636, -21.613483], [64.707492, -21.614521], [64.706046, -21.617341], [64.704691, -21.618447], [64.704476, -21.62038], [64.702993, -21.620766], [64.702512, -21.620265], [64.702539, -21.618957]]}, {"id": "eyrarhlid", "name": "Inn í hverfinu í Eyrarhlíð", "km": 1.2, "measured": 1.04, "color": "#175cfc", "desc": "Stuttur hringur inni í Eyrarhlíðarhverfinu.", "coords": [[64.70131, -21.618656], [64.700094, -21.618282], [64.70073, -21.61656], [64.700633, -21.615396], [64.703057, -21.614732], [64.703507, -21.615405], [64.703529, -21.616044], [64.702992, -21.616712], [64.703099, -21.617627], [64.702715, -21.618541], [64.70185, -21.618486], [64.701503, -21.618978], [64.70131, -21.618656]]}], "locked": [{"name": "Frá Þjónustumiðstöð og einnig Stekkjarhól", "km": 3.4, "locked": true}, {"name": "Út frá Stekkjarhólshverfinu", "km": 2.6, "locked": true}, {"name": "Neðan við Eyrarhlíð – lengri", "km": 2.6, "locked": true}, {"name": "Neðan við Eyrarhlíð – styttri", "km": 1.7, "locked": true}, {"name": "Frá Stekkjarhól og einnig Þjónustumiðstöð", "km": 2.2, "locked": true}, {"name": "Bjarkarás og Vörðuás", "km": 1.6, "locked": true}, {"name": "Bjarkarás", "km": 1.2, "locked": true}, {"name": "Að Paradísarlaut", "km": 12.4, "locked": true}], "cabins": {"1": [64.69621, -21.62243], "3": [64.6966, -21.62191], "5": [64.705349, -21.61963]}, "poi": [{"name": "Þjónustumiðstöð", "type": "svc", "ll": [64.697833, -21.61989]}, {"name": "Leikvöllur", "type": "play", "ll": [64.698578, -21.619174]}, {"name": "Sparkvöllur", "type": "pitch", "ll": [64.698668, -21.618575]}, {"name": "Bílastæði við Stekkjarhól", "type": "park", "ll": [64.7033, -21.61763]}, {"name": "Bílastæði", "type": "park", "ll": [64.703577, -21.616304]}, {"name": "Bílastæði", "type": "park", "ll": [64.702721, -21.618425]}, {"name": "Bílastæði", "type": "park", "ll": [64.70204, -21.616015]}, {"name": "Bílastæði", "type": "park", "ll": [64.701806, -21.614987]}, {"name": "Bílastæði", "type": "park", "ll": [64.704697, -21.615811]}, {"name": "Bílastæði", "type": "park", "ll": [64.698129, -21.618937]}, {"name": "Bílastæði", "type": "park", "ll": [64.696345, -21.621424]}, {"name": "Reynihlíð", "type": "house", "ll": [64.70264, -21.622608]}, {"name": "Víðihlíð", "type": "house", "ll": [64.702234, -21.622989]}, {"name": "Birkihlíð", "type": "house", "ll": [64.698614, -21.616613]}]};
 let _tt;function soon(what){const e=document.getElementById('toast');e.textContent='🔒 '+what+' – kemur í fullri útgáfu';e.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove('show'),2200);}
@@ -3174,7 +3197,54 @@ const seen=new Set();
 DATA.poi.forEach(p=>{L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div style="font-size:${p.type==='park'?14:18}px;filter:drop-shadow(0 1px 1px #fff)">${ICON[p.type]}</div>`,iconSize:[20,20]})}).bindTooltip(p.name).addTo(poiLayer);
   if(p.type==='park'&&seen.has('park'))return;seen.add(p.type);
   const d=document.createElement('div');d.className='poi';d.innerHTML=`<div class="ico">${ICON[p.type]}</div><div><b>${p.type==='park'&&p.name==='Bílastæði'?'Bílastæði (nokkur)':p.name}</b><small>Sýna á korti</small></div>`;d.onclick=()=>{map.setView(p.ll,17);window.scrollTo({top:0,behavior:'smooth'})};document.getElementById('poilist').appendChild(d);});
-const NEAR=[['🏊','Sundlaugin Varmalandi','Varmaland sundlaug'],['⛳','Golfvöllurinn Glanni','Glanni golfvöllur'],['💧','Glanni og Paradísarlaut','Paradísarlaut'],['🌋','Grábrók','Grábrók'],['🛒','Verslun og þjónusta í Borgarnesi','Borgarnes'],['🏥','Heilsugæslan í Borgarnesi','Heilsugæslan Borgarnesi']];
+const NEAR=[['🏊','Sundlaugin Varmalandi','Varmaland sundlaug'],['⛳','Golfvöllurinn Glanni','Glanni golfvöllur'],['🛒','Verslun og þjónusta í Borgarnesi','Borgarnes'],['🏥','Heilsugæslan í Borgarnesi','Heilsugæslan Borgarnesi']];
+
+// Áhugaverðir staðir – myndir af Wikimedia Commons (opin leyfi, höfundar getið)
+const CW='https://upload.wikimedia.org/wikipedia/commons/thumb/';
+const PLACES=[
+ {id:'grabrok',ico:'🌋',name:'Grábrók',sub:'Gjallgígur · um 170 m hár',ll:[64.7817,-21.5623],
+  txt:['Grábrók er gjallgígur í Norðurárdal, rétt norðan við Bifröst. Hún er stærst þriggja gíga á stuttri gossprungu, og úr þeim rann Grábrókarhraun fyrir um 3.400 árum.',
+       'Hraunið stíflaði dalinn og myndaði Hreðavatn. Undan því spretta tærar lindir, meðal annars í Paradísarlaut. Gígarnir hafa verið friðlýstir sem náttúruvætti síðan 1962.'],
+  tip:'🥾 Auðveld ganga upp á gíginn eftir stíg með tröppum, og ofan af honum er gott útsýni yfir Norðurárdal. Haldið ykkur á stígnum, því mosinn er viðkvæmur.',
+  img:[{src:CW+'4/4b/Gr%C3%A1br%C3%B3k%2C_Iceland%2C_20230504_1627_4795.jpg/960px-Gr%C3%A1br%C3%B3k%2C_Iceland%2C_20230504_1627_4795.jpg',by:'Jakub Hałun',lic:'CC BY-SA 4.0',page:'https://commons.wikimedia.org/wiki/File:Gr%C3%A1br%C3%B3k,_Iceland,_20230504_1627_4795.jpg'},
+       {src:CW+'9/93/Cr%C3%A1ter_St%C3%B3ri_Gr%C3%A1br%C3%B3k%2C_Vesturland%2C_Islandia%2C_2014-08-15%2C_DD_094.JPG/960px-Cr%C3%A1ter_St%C3%B3ri_Gr%C3%A1br%C3%B3k%2C_Vesturland%2C_Islandia%2C_2014-08-15%2C_DD_094.JPG',by:'Diego Delso',lic:'CC BY-SA 4.0',page:'https://commons.wikimedia.org/wiki/File:Cr%C3%A1ter_St%C3%B3ri_Gr%C3%A1br%C3%B3k,_Vesturland,_Islandia,_2014-08-15,_DD_094.JPG'}]},
+ {id:'glanni',ico:'💦',name:'Glanni',sub:'Foss í Norðurá',ll:[64.7536,-21.5464],
+  txt:['Glanni er foss í Norðurá, skammt frá Bifröst. Áin fellur þar í nokkrum kvíslum fram af hraunbrún Grábrókarhrauns.',
+       'Norðurá er ein þekktasta laxveiðiá landsins. Við fossinn eru útsýnispallar og þaðan er stutt niður í Paradísarlaut.'],
+  tip:'🥾 Stutt ganga frá bílastæðinu að útsýnispöllunum. Farið varlega nálægt brúninni, því klappirnar geta verið hálar.',
+  img:[{src:CW+'d/da/Glanni_waterfall%2C_July_2019.jpg/960px-Glanni_waterfall%2C_July_2019.jpg',by:'Alexander Grebenkov',lic:'CC BY 3.0',page:'https://commons.wikimedia.org/wiki/File:Glanni_waterfall,_July_2019.jpg'},
+       {src:CW+'5/53/Glanni_waterfall_2019.jpg/960px-Glanni_waterfall_2019.jpg',by:'Steven Lek',lic:'CC BY-SA 4.0',page:'https://commons.wikimedia.org/wiki/File:Glanni_waterfall_2019.jpg'}]},
+ {id:'paradisarlaut',ico:'🌿',name:'Paradísarlaut',sub:'Gróðurvin og lindir',ll:[64.7516,-21.5545],
+  txt:['Paradísarlaut er gróðurvin í Grábrókarhrauni, skammt neðan við fossinn Glanna. Þar spretta stórar og tærar lindir upp undan hrauninu, í skjóli birkikjarrs og mosa.',
+       'Lengsta gönguleiðin frá Munaðarnesi (um 12 km) liggur hingað. Hún verður gengin, mæld og lýst í fullri útgáfu.'],
+  tip:'🥾 Hægt er að ganga hingað frá Glanna. Það er gott að taka með sér nesti.',
+  img:[]}
+];
+const distKm=ll=>{const R=6371,r=Math.PI/180,a=ll[0]*r,b=64.7005*r,dl=(ll[1]+21.617)*r;return R*Math.acos(Math.min(1,Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos(dl)))};
+const placeLayer=L.layerGroup().addTo(map);
+PLACES.forEach(p=>{
+  p.km=distKm(p.ll);
+  L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div style="font-size:22px;filter:drop-shadow(0 1px 2px #fff)">${p.ico}</div>`,iconSize:[24,24]})}).bindTooltip(p.name).on('click',()=>openPlace(p.id)).addTo(placeLayer);
+  const d=document.createElement('div');d.className='place';
+  const th=p.img[0]?`<div class="th" style="background-image:url('${p.img[0].src}')"></div>`:`<div class="th">${p.ico}</div>`;
+  d.innerHTML=`${th}<div><b>${p.name}</b><small>${p.sub} · um ${Math.round(p.km)} km í beinni línu</small></div><div style="margin-left:auto;color:var(--muted);font-size:18px">›</div>`;
+  d.onclick=()=>openPlace(p.id);document.getElementById('places').appendChild(d);
+});
+function openPlace(id){
+  const p=PLACES.find(x=>x.id===id);if(!p)return;
+  const imgs=p.img.length?p.img.map(i=>`<figure><img src="${i.src}" alt="${p.name}" loading="lazy"><figcaption>Mynd: <a href="${i.page}" target="_blank" rel="noopener">${i.by}</a>, ${i.lic}</figcaption></figure>`).join('')
+    :`<div class="noimg"><div style="font-size:28px">📷</div>Myndir teknar í vettvangsferð<br><small>koma í fullri útgáfu 🔒</small></div>`;
+  const sh=document.getElementById('sheet');
+  sh.innerHTML=`<button class="x" onclick="closePlace()" aria-label="Loka">✕</button><div class="imgs">${imgs}</div>
+  <div class="bd"><h2>${p.ico} ${p.name}</h2><div class="meta">${p.sub} · um ${Math.round(p.km)} km frá Munaðarnesi</div>
+  ${p.txt.map(t=>`<p>${t}</p>`).join('')}<div class="tip">${p.tip}</div>
+  <div class="btns"><a class="btn" href="${navUrl(p.ll,'driving')}" target="_blank">🧭 Opna í kortaforriti</a>
+  <button class="btn sec" onclick="showPlaceOnMap('${p.id}')">Sýna á korti</button></div></div>`;
+  sh.scrollTop=0;sh.classList.add('show');document.getElementById('sheetbg').classList.add('show');
+}
+function closePlace(){document.getElementById('sheet').classList.remove('show');document.getElementById('sheetbg').classList.remove('show');}
+function showPlaceOnMap(id){const p=PLACES.find(x=>x.id===id);closePlace();map.fitBounds(L.latLngBounds([p.ll,[64.7005,-21.617]]),{padding:[30,30]});window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlace()});
 NEAR.forEach(([i,n,q])=>{const d=document.createElement('a');d.className='poi';d.style.textDecoration='none';d.style.color='inherit';d.target='_blank';d.href=isIOS?`https://maps.apple.com/?q=${encodeURIComponent(q)}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;d.innerHTML=`<div class="ico">${i}</div><div><b>${n}</b><small>Opna í kortaforriti</small></div>`;document.getElementById('near').appendChild(d)});
 
 // QR
