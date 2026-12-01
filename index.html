@@ -3018,7 +3018,7 @@ h4{margin:16px 2px 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:
 .lang span{padding:4px 7px;border-radius:6px;opacity:.55;cursor:pointer}.lang span.on{background:#fff;color:var(--green);opacity:1}
 .chips{position:absolute;top:10px;right:10px;z-index:600;display:flex;gap:6px}
 .chips span{background:#fff;border-radius:16px;padding:6px 10px;font-size:12px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25);color:var(--muted);cursor:pointer}
-.trail.locked{opacity:.55}.trail.locked h3::after{content:" 🔒";font-size:12px}
+.trail.locked{opacity:.55}.trail.locked h3::after{content:" ⏳";font-size:12px}
 .btn.lockd{background:#eceae4;color:#9a9a92}
 .feat{display:flex;align-items:center;gap:10px;background:var(--card);border:1px dashed #cfcabb;border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
 .feat small{color:var(--muted);display:block;font-size:12px}
@@ -3059,8 +3059,8 @@ h4{margin:16px 2px 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:
   <div><h1>Gönguleiðir í Munaðarnesi</h1><p>og Stóru-Grafarlandi · Borgarfirði</p></div>
   <div class="lang"><span class="on">IS</span><span onclick="soon('Enska og pólska útgáfa')">EN</span><span onclick="soon('Enska og pólska útgáfa')">PL</span></div></div>
 </header>
-<div class="proto"><b>Sýnishorn</b> – ekki til notkunar á svæðinu. Leiðir eru áætlaðar út frá skiltakorti og hafa ekki verið gengnar. Atriði merkt 🔒 koma í fullri útgáfu.</div>
-<div class="mapwrap"><div id="map"></div><div class="chips"><span onclick="soon('Örnefni á korti')">🔒 Örnefni</span><span onclick="soon('Loftmynd')">🔒 Loftmynd</span></div><button id="locate" title="Hvar er ég?">◎</button></div>
+<div class="proto"><b>Sýnishorn</b> – ekki til notkunar á svæðinu. Leiðir eru áætlaðar út frá skiltakorti og hafa ekki verið gengnar. Atriði merkt ⏳ eru í vinnslu.</div>
+<div class="mapwrap"><div id="map"></div><div class="chips"><span onclick="soon('Örnefni á korti')">⏳ Örnefni</span><span onclick="soon('Loftmynd')">⏳ Loftmynd</span></div><button id="locate" title="Hvar er ég?">◎</button></div>
 <nav>
   <button data-p="leidir" class="on">Leiðir</button>
   <button data-p="bustadur">Bústaðurinn</button>
@@ -3075,7 +3075,7 @@ h4{margin:16px 2px 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:
     <div id="list"></div>
   </section>
   <section class="panel" id="bustadur">
-    <p class="note">Sláðu inn númer bústaðarins til að sjá hann á kortinu og fá leiðsögn þangað. <i>Í sýnishorninu virka aðeins fáeinir bústaðir – allir bústaðir verða með í fullri útgáfu.</i></p>
+    <p class="note">Sláðu inn númer bústaðarins til að sjá hann á kortinu og fá leiðsögn þangað. <i>Í sýnishorninu virka aðeins fáeinir bústaðir – fleiri bætast við.</i></p>
     <div class="cabin-in"><input id="cabno" type="number" inputmode="numeric" placeholder="t.d. 34"><button class="btn" id="cabgo">Finna</button></div>
     <div id="cabres"></div>
   </section>
@@ -3091,23 +3091,25 @@ h4{margin:16px 2px 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:
     <p class="note" style="margin-top:10px">Spá frá Open-Meteo fyrir Munaðarnes. <a href="https://www.vedur.is/vedur/spar/stadaspar/vesturland/" target="_blank">Nánar á vedur.is</a></p>
   </section>
   <section class="panel" id="meira">
-    <p class="note">Þessir möguleikar eru hluti af fullri útgáfu.</p>
-    <div class="feat" onclick="soon('Ratleikur')"><div class="ico">🧒</div><div><b>Ratleikur fyrir börn 🔒</b><small>Stöðvar á styttri leiðunum með spurningum um náttúru og örnefni</small></div></div>
-    <div class="feat" onclick="soon('Örnefni')"><div class="ico">🏔️</div><div><b>Örnefni á kortinu 🔒</b><small>Tengt örnefnasíðu félagsins</small></div></div>
-    <div class="feat" onclick="soon('Tilkynna vandamál')"><div class="ico">⚠️</div><div><b>Tilkynna vandamál 🔒</b><small>Fallið tré eða skemmd brú – send með staðsetningu til umsjónarmanns</small></div></div>
-    <div class="feat" onclick="soon('Án netsambands')"><div class="ico">📶</div><div><b>Virkar án netsambands 🔒</b><small>Kortið vistast í símanum við fyrstu heimsókn</small></div></div>
-    <div class="feat" onclick="soon('GPX-skrár')"><div class="ico">⌚</div><div><b>GPX fyrir úr og forrit 🔒</b><small>Sækja leið í Garmin, Strava, Komoot o.fl.</small></div></div>
-    <div class="feat" onclick="soon('Tungumál')"><div class="ico">🌍</div><div><b>Enska og pólska 🔒</b><small>Fyrir erlenda gesti</small></div></div>
+    <p class="note">Þessir möguleikar eru í vinnslu.</p>
+    <div class="feat" onclick="soon('Byrja göngu')"><div class="ico">🚶</div><div><b>Byrja göngu ⏳</b><small>Sjáðu hvað þú ert búinn að ganga langt og hvað er eftir, miðað við hvar þú byrjaðir</small></div></div>
+    <div class="feat" onclick="soon('Ratleikur')"><div class="ico">🧒</div><div><b>Ratleikur fyrir börn ⏳</b><small>Stöðvar á styttri leiðunum með spurningum um náttúru og örnefni</small></div></div>
+    <div class="feat" onclick="soon('Örnefni')"><div class="ico">🏔️</div><div><b>Örnefni á kortinu ⏳</b><small>Tengt örnefnasíðu félagsins</small></div></div>
+    <div class="feat" onclick="soon('Tilkynna vandamál')"><div class="ico">⚠️</div><div><b>Tilkynna vandamál ⏳</b><small>Fallið tré eða skemmd brú – send með staðsetningu til umsjónarmanns</small></div></div>
+    <div class="feat" onclick="soon('Án netsambands')"><div class="ico">📶</div><div><b>Virkar án netsambands ⏳</b><small>Kortið vistast í símanum við fyrstu heimsókn</small></div></div>
+    <div class="feat" onclick="soon('GPX-skrár')"><div class="ico">⌚</div><div><b>GPX fyrir úr og forrit ⏳</b><small>Sækja leið í Garmin, Strava, Komoot o.fl.</small></div></div>
+    <div class="feat" onclick="soon('Tungumál')"><div class="ico">🌍</div><div><b>Enska og pólska ⏳</b><small>Fyrir erlenda gesti</small></div></div>
     <h4>QR-skilti – dæmi</h4>
     <div class="qrgrid" id="qrgrid"></div>
     <p class="note">Hver leið fær sinn kóða á skilti við upphaf leiðar, og bústaðirnir fá spjald með kóða að aðalsíðunni.</p>
   </section>
 </main>
+<footer style="text-align:center;color:var(--muted);font-size:12px;padding:18px 16px 28px">Sýnishorn · Snorri Freyr Ákason · desember 2026</footer>
 <div id="toast"></div>
 <div id="sheetbg" onclick="closePlace()"></div><div id="sheet" role="dialog" aria-modal="true"></div>
 <script>
 const DATA={"trails": [{"id": "munadarneshringur", "name": "Munaðarnes- og Stóru-Grafarhringur", "km": 5.0, "measured": 4.53, "color": "#6f4757", "desc": "Stóri hringurinn um bæði löndin – um Stekkjarhól, norður fyrir byggðina og suður með Norðurá.", "coords": [[64.702539, -21.618957], [64.701897, -21.618783], [64.701514, -21.619291], [64.700426, -21.618984], [64.700219, -21.620628], [64.697652, -21.623863], [64.697399, -21.624855], [64.695799, -21.626341], [64.695541, -21.625579], [64.695811, -21.623285], [64.695687, -21.62265], [64.695509, -21.622862], [64.695254, -21.622252], [64.695056, -21.620538], [64.695414, -21.6178], [64.695154, -21.615952], [64.695495, -21.615407], [64.69626, -21.615474], [64.696411, -21.614806], [64.696813, -21.614536], [64.697254, -21.614575], [64.697529, -21.615737], [64.700578, -21.614194], [64.70139, -21.611143], [64.705729, -21.605696], [64.70627, -21.607249], [64.706145, -21.60804], [64.706535, -21.60825], [64.706727, -21.609168], [64.707381, -21.610002], [64.708623, -21.609893], [64.709309, -21.612122], [64.708636, -21.613483], [64.707492, -21.614521], [64.706046, -21.617341], [64.704691, -21.618447], [64.704476, -21.62038], [64.702993, -21.620766], [64.702512, -21.620265], [64.702539, -21.618957]]}, {"id": "eyrarhlid", "name": "Inn í hverfinu í Eyrarhlíð", "km": 1.2, "measured": 1.04, "color": "#175cfc", "desc": "Stuttur hringur inni í Eyrarhlíðarhverfinu.", "coords": [[64.70131, -21.618656], [64.700094, -21.618282], [64.70073, -21.61656], [64.700633, -21.615396], [64.703057, -21.614732], [64.703507, -21.615405], [64.703529, -21.616044], [64.702992, -21.616712], [64.703099, -21.617627], [64.702715, -21.618541], [64.70185, -21.618486], [64.701503, -21.618978], [64.70131, -21.618656]]}], "locked": [{"name": "Frá Þjónustumiðstöð og einnig Stekkjarhól", "km": 3.4, "locked": true}, {"name": "Út frá Stekkjarhólshverfinu", "km": 2.6, "locked": true}, {"name": "Neðan við Eyrarhlíð – lengri", "km": 2.6, "locked": true}, {"name": "Neðan við Eyrarhlíð – styttri", "km": 1.7, "locked": true}, {"name": "Frá Stekkjarhól og einnig Þjónustumiðstöð", "km": 2.2, "locked": true}, {"name": "Bjarkarás og Vörðuás", "km": 1.6, "locked": true}, {"name": "Bjarkarás", "km": 1.2, "locked": true}, {"name": "Að Paradísarlaut", "km": 12.4, "locked": true}], "cabins": {"1": [64.69621, -21.62243], "3": [64.6966, -21.62191], "5": [64.705349, -21.61963]}, "poi": [{"name": "Þjónustumiðstöð", "type": "svc", "ll": [64.697833, -21.61989]}, {"name": "Leikvöllur", "type": "play", "ll": [64.698578, -21.619174]}, {"name": "Sparkvöllur", "type": "pitch", "ll": [64.698668, -21.618575]}, {"name": "Bílastæði við Stekkjarhól", "type": "park", "ll": [64.7033, -21.61763]}, {"name": "Bílastæði", "type": "park", "ll": [64.703577, -21.616304]}, {"name": "Bílastæði", "type": "park", "ll": [64.702721, -21.618425]}, {"name": "Bílastæði", "type": "park", "ll": [64.70204, -21.616015]}, {"name": "Bílastæði", "type": "park", "ll": [64.701806, -21.614987]}, {"name": "Bílastæði", "type": "park", "ll": [64.704697, -21.615811]}, {"name": "Bílastæði", "type": "park", "ll": [64.698129, -21.618937]}, {"name": "Bílastæði", "type": "park", "ll": [64.696345, -21.621424]}, {"name": "Reynihlíð", "type": "house", "ll": [64.70264, -21.622608]}, {"name": "Víðihlíð", "type": "house", "ll": [64.702234, -21.622989]}, {"name": "Birkihlíð", "type": "house", "ll": [64.698614, -21.616613]}]};
-let _tt;function soon(what){const e=document.getElementById('toast');e.textContent='🔒 '+what+' – kemur í fullri útgáfu';e.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove('show'),2200);}
+let _tt;function soon(what){const e=document.getElementById('toast');e.textContent='⏳ '+what+' – í vinnslu';e.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove('show'),2200);}
 const BASE_URL='https://snorrifa-92.github.io/gonguleidir-synishorn/';
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const navUrl=(ll,mode)=>isIOS?`https://maps.apple.com/?daddr=${ll[0]},${ll[1]}&dirflg=${mode==='walking'?'w':'d'}`:`https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}&travelmode=${mode||'driving'}`;
@@ -3147,17 +3149,18 @@ function selectTrail(id,scroll){
     <p>${t.desc}</p>
     <div class="btns">
       <a class="btn" href="${navUrl(t.coords[0],'driving')}" target="_blank">🧭 Rata að upphafi</a>
-      <button class="btn lockd" onclick="soon('GPX-niðurhal')">🔒 GPX</button>
+      <button class="btn lockd" onclick="soon('Byrja göngu – sjáðu hvað þú ert búinn að ganga langt og hvað er eftir')">⏳ Byrja göngu</button>
+      <button class="btn lockd" onclick="soon('GPX-niðurhal')">⏳ GPX</button>
       <button class="btn sec" onclick="clearSel()">Allar leiðir</button>
     </div>
-    <div class="warn">Áætluð lega út frá skiltakorti – verður gengin og mæld með GPS í fullri útgáfu.</div>
+    <div class="warn">Áætluð lega út frá skiltakorti – verður gengin og mæld með GPS.</div>
   </div>`;
   try{history.replaceState(null,'','#leid='+id)}catch(e){};
   if(scroll)document.getElementById('leidir').scrollIntoView({behavior:'smooth'});
 }
 function clearSel(){selected=null;Object.values(layers).forEach(o=>{o.line.setStyle({opacity:.9,weight:4});o.halo.setStyle({opacity:.8})});if(startMk)map.removeLayer(startMk);document.getElementById('detail').innerHTML='';document.querySelectorAll('.trail').forEach(e=>e.classList.remove('sel'));map.fitBounds(allB,{padding:[10,10]});try{history.replaceState(null,'',location.pathname)}catch(e){};}
 const list=document.getElementById('list');
-[...DATA.trails,...DATA.locked].sort((a,b)=>a.km-b.km).forEach(t=>{if(t.locked){const d=document.createElement('div');d.className='trail locked';d.innerHTML=`<div class="sw" style="background:#bbb"></div><div><h3>${t.name}</h3><div class="km">${t.km.toLocaleString('is')} km · í fullri útgáfu</div></div>`;d.onclick=()=>soon(t.name);list.appendChild(d);return;}const d=document.createElement('div');d.className='trail';d.dataset.id=t.id;d.innerHTML=`<div class="sw" style="background:${t.color}"></div><div><h3>${t.name}</h3><div class="km">${t.km.toLocaleString('is')} km${t.estimate?' · nær út fyrir kortið':''}</div></div>`;d.onclick=()=>{selectTrail(t.id);window.scrollTo({top:0,behavior:'smooth'})};list.appendChild(d)});
+[...DATA.trails,...DATA.locked].sort((a,b)=>a.km-b.km).forEach(t=>{if(t.locked){const d=document.createElement('div');d.className='trail locked';d.innerHTML=`<div class="sw" style="background:#bbb"></div><div><h3>${t.name}</h3><div class="km">${t.km.toLocaleString('is')} km · í vinnslu</div></div>`;d.onclick=()=>soon(t.name);list.appendChild(d);return;}const d=document.createElement('div');d.className='trail';d.dataset.id=t.id;d.innerHTML=`<div class="sw" style="background:${t.color}"></div><div><h3>${t.name}</h3><div class="km">${t.km.toLocaleString('is')} km${t.estimate?' · nær út fyrir kortið':''}</div></div>`;d.onclick=()=>{selectTrail(t.id);window.scrollTo({top:0,behavior:'smooth'})};list.appendChild(d)});
 
 function dlGpx(id){const t=layers[id].t;const pts=t.coords.map(c=>`<trkpt lat="${c[0]}" lon="${c[1]}"/>`).join('');
   const gpx=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Munadarnes" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${t.name}</name><trkseg>${pts}</trkseg></trk></gpx>`;
@@ -3183,7 +3186,7 @@ function showCoords(){const ll=meMk.getLatLng();let near='',best=1e9;for(const[k
 // cabins
 let cabMk=null;
 function findCabin(){const n=String(parseInt(document.getElementById('cabno').value));const ll=DATA.cabins[n];const res=document.getElementById('cabres');
-  if(!ll){res.innerHTML=`<p class="note">Í sýnishorninu er aðeins hægt að finna bústaði ${Object.keys(DATA.cabins).sort((a,b)=>a-b).join(', ')}. Allir bústaðir verða með í fullri útgáfu.</p>`;return;}
+  if(!ll){res.innerHTML=`<p class="note">Í sýnishorninu er aðeins hægt að finna bústaði ${Object.keys(DATA.cabins).sort((a,b)=>a-b).join(', ')}. Fleiri bætast við.</p>`;return;}
   if(cabMk)map.removeLayer(cabMk);
   cabMk=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="cabmk">${n}</div>`,iconSize:null})}).addTo(map);map.setView(ll,17);
   res.innerHTML=`<div class="detail"><h2>Bústaður ${n}</h2><div class="btns"><a class="btn" href="${navUrl(ll,'driving')}" target="_blank">🚗 Leiðsögn þangað</a></div></div>`;
@@ -3216,7 +3219,7 @@ const PLACES=[
        {src:CW+'5/53/Glanni_waterfall_2019.jpg/960px-Glanni_waterfall_2019.jpg',by:'Steven Lek',lic:'CC BY-SA 4.0',page:'https://commons.wikimedia.org/wiki/File:Glanni_waterfall_2019.jpg'}]},
  {id:'paradisarlaut',ico:'🌿',name:'Paradísarlaut',sub:'Gróðurvin og lindir',ll:[64.7516,-21.5545],nav:[64.7559,-21.5486],
   txt:['Paradísarlaut er gróðurvin í Grábrókarhrauni, skammt neðan við fossinn Glanna. Þar spretta stórar og tærar lindir upp undan hrauninu, í skjóli birkikjarrs og mosa.',
-       'Lengsta gönguleiðin frá Munaðarnesi (um 12 km) liggur hingað. Hún verður gengin, mæld og lýst í fullri útgáfu.'],
+       'Lengsta gönguleiðin frá Munaðarnesi (um 12 km) liggur hingað. Hún verður gengin, mæld og lýst.'],
   tip:'🥾 Hægt er að ganga hingað frá bílastæðinu við Glanna. Það er gott að taka með sér nesti.',
   img:[]}
 ];
@@ -3233,7 +3236,7 @@ PLACES.forEach(p=>{
 function openPlace(id){
   const p=PLACES.find(x=>x.id===id);if(!p)return;
   const imgs=p.img.length?p.img.map(i=>`<figure><img src="${i.src}" alt="${p.name}" loading="lazy"><figcaption>Mynd: <a href="${i.page}" target="_blank" rel="noopener">${i.by}</a>, ${i.lic}</figcaption></figure>`).join('')
-    :`<div class="noimg"><div style="font-size:28px">📷</div>Myndir teknar í vettvangsferð<br><small>koma í fullri útgáfu 🔒</small></div>`;
+    :`<div class="noimg"><div style="font-size:28px">📷</div>Myndir teknar í vettvangsferð<br><small>⏳ í vinnslu</small></div>`;
   const sh=document.getElementById('sheet');
   sh.innerHTML=`<button class="x" onclick="closePlace()" aria-label="Loka">✕</button><div class="imgs">${imgs}</div>
   <div class="bd"><h2>${p.ico} ${p.name}</h2><div class="meta">${p.sub} · um ${Math.round(p.km)} km frá Munaðarnesi</div>
