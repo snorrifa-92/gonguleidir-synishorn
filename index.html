@@ -3091,7 +3091,10 @@ const navUrl=(ll,mode)=>isIOS?`https://maps.apple.com/?daddr=${ll[0]},${ll[1]}&d
 
 const map=L.map('map',{zoomControl:false}).setView([64.7005,-21.617],15);
 L.control.zoom({position:'topleft'}).addTo(map);
-const tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+// Á netinu: OSM-flísar. Úr file:// (forskoðun) gefur OSM 403, þá CARTO.
+const ONLINE=location.protocol.startsWith('http');
+const tiles=(ONLINE?L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
+  :L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'})).addTo(map);
 let tileFails=0;tiles.on('tileerror',()=>{if(++tileFails===4){tiles.setUrl('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png');tiles.options.maxZoom=17;}});
 
 const layers={};let selected=null;
