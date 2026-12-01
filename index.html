@@ -3202,22 +3202,22 @@ const NEAR=[['🏊','Sundlaugin Varmalandi','Varmaland sundlaug'],['⛳','Golfv�
 // Áhugaverðir staðir – myndir af Wikimedia Commons (opin leyfi, höfundar getið)
 const CW='https://upload.wikimedia.org/wikipedia/commons/thumb/';
 const PLACES=[
- {id:'grabrok',ico:'🌋',name:'Grábrók',sub:'Gjallgígur · um 170 m hár',ll:[64.7817,-21.5623],
+ {id:'grabrok',ico:'🌋',name:'Grábrók',sub:'Gjallgígur · 173 m',ll:[64.7715,-21.5387],nav:[64.77145,-21.53119],
   txt:['Grábrók er gjallgígur í Norðurárdal, rétt norðan við Bifröst. Hún er stærst þriggja gíga á stuttri gossprungu, og úr þeim rann Grábrókarhraun fyrir um 3.400 árum.',
        'Hraunið stíflaði dalinn og myndaði Hreðavatn. Undan því spretta tærar lindir, meðal annars í Paradísarlaut. Gígarnir hafa verið friðlýstir sem náttúruvætti síðan 1962.'],
-  tip:'🥾 Auðveld ganga upp á gíginn eftir stíg með tröppum, og ofan af honum er gott útsýni yfir Norðurárdal. Haldið ykkur á stígnum, því mosinn er viðkvæmur.',
+  tip:'🥾 Bílastæði er við þjóðveg 1, rétt norðan við Bifröst. Þaðan er auðveld ganga upp á gíginn eftir stíg með tröppum, og ofan af honum er gott útsýni yfir Norðurárdal. Haldið ykkur á stígnum, því mosinn er viðkvæmur.',
   img:[{src:CW+'4/4b/Gr%C3%A1br%C3%B3k%2C_Iceland%2C_20230504_1627_4795.jpg/960px-Gr%C3%A1br%C3%B3k%2C_Iceland%2C_20230504_1627_4795.jpg',by:'Jakub Hałun',lic:'CC BY-SA 4.0',page:'https://commons.wikimedia.org/wiki/File:Gr%C3%A1br%C3%B3k,_Iceland,_20230504_1627_4795.jpg'},
        {src:CW+'9/93/Cr%C3%A1ter_St%C3%B3ri_Gr%C3%A1br%C3%B3k%2C_Vesturland%2C_Islandia%2C_2014-08-15%2C_DD_094.JPG/960px-Cr%C3%A1ter_St%C3%B3ri_Gr%C3%A1br%C3%B3k%2C_Vesturland%2C_Islandia%2C_2014-08-15%2C_DD_094.JPG',by:'Diego Delso',lic:'CC BY-SA 4.0',page:'https://commons.wikimedia.org/wiki/File:Cr%C3%A1ter_St%C3%B3ri_Gr%C3%A1br%C3%B3k,_Vesturland,_Islandia,_2014-08-15,_DD_094.JPG'}]},
- {id:'glanni',ico:'💦',name:'Glanni',sub:'Foss í Norðurá',ll:[64.7536,-21.5464],
+ {id:'glanni',ico:'💦',name:'Glanni',sub:'Foss í Norðurá',ll:[64.7536,-21.5464],nav:[64.7559,-21.5486],
   txt:['Glanni er foss í Norðurá, skammt frá Bifröst. Áin fellur þar í nokkrum kvíslum fram af hraunbrún Grábrókarhrauns.',
        'Norðurá er ein þekktasta laxveiðiá landsins. Við fossinn eru útsýnispallar og þaðan er stutt niður í Paradísarlaut.'],
   tip:'🥾 Stutt ganga frá bílastæðinu að útsýnispöllunum. Farið varlega nálægt brúninni, því klappirnar geta verið hálar.',
   img:[{src:CW+'d/da/Glanni_waterfall%2C_July_2019.jpg/960px-Glanni_waterfall%2C_July_2019.jpg',by:'Alexander Grebenkov',lic:'CC BY 3.0',page:'https://commons.wikimedia.org/wiki/File:Glanni_waterfall,_July_2019.jpg'},
        {src:CW+'5/53/Glanni_waterfall_2019.jpg/960px-Glanni_waterfall_2019.jpg',by:'Steven Lek',lic:'CC BY-SA 4.0',page:'https://commons.wikimedia.org/wiki/File:Glanni_waterfall_2019.jpg'}]},
- {id:'paradisarlaut',ico:'🌿',name:'Paradísarlaut',sub:'Gróðurvin og lindir',ll:[64.7516,-21.5545],
+ {id:'paradisarlaut',ico:'🌿',name:'Paradísarlaut',sub:'Gróðurvin og lindir',ll:[64.7516,-21.5545],nav:[64.7559,-21.5486],
   txt:['Paradísarlaut er gróðurvin í Grábrókarhrauni, skammt neðan við fossinn Glanna. Þar spretta stórar og tærar lindir upp undan hrauninu, í skjóli birkikjarrs og mosa.',
        'Lengsta gönguleiðin frá Munaðarnesi (um 12 km) liggur hingað. Hún verður gengin, mæld og lýst í fullri útgáfu.'],
-  tip:'🥾 Hægt er að ganga hingað frá Glanna. Það er gott að taka með sér nesti.',
+  tip:'🥾 Hægt er að ganga hingað frá bílastæðinu við Glanna. Það er gott að taka með sér nesti.',
   img:[]}
 ];
 const distKm=ll=>{const R=6371,r=Math.PI/180,a=ll[0]*r,b=64.7005*r,dl=(ll[1]+21.617)*r;return R*Math.acos(Math.min(1,Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos(dl)))};
@@ -3238,7 +3238,7 @@ function openPlace(id){
   sh.innerHTML=`<button class="x" onclick="closePlace()" aria-label="Loka">✕</button><div class="imgs">${imgs}</div>
   <div class="bd"><h2>${p.ico} ${p.name}</h2><div class="meta">${p.sub} · um ${Math.round(p.km)} km frá Munaðarnesi</div>
   ${p.txt.map(t=>`<p>${t}</p>`).join('')}<div class="tip">${p.tip}</div>
-  <div class="btns"><a class="btn" href="${navUrl(p.ll,'driving')}" target="_blank">🧭 Opna í kortaforriti</a>
+  <div class="btns"><a class="btn" href="${navUrl(p.nav||p.ll,'driving')}" target="_blank">🧭 Rata á bílastæðið</a>
   <button class="btn sec" onclick="showPlaceOnMap('${p.id}')">Sýna á korti</button></div></div>`;
   sh.scrollTop=0;sh.classList.add('show');document.getElementById('sheetbg').classList.add('show');
 }
