@@ -3060,7 +3060,7 @@ h4{margin:16px 2px 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:
   <div class="lang"><span class="on">IS</span><span onclick="soon('Enska og pólska útgáfa')">EN</span><span onclick="soon('Enska og pólska útgáfa')">PL</span></div></div>
 </header>
 <div class="proto"><b>Sýnishorn</b> – ekki til notkunar á svæðinu. Leiðir eru áætlaðar út frá skiltakorti og hafa ekki verið gengnar. Atriði merkt 💡 eru hugmyndir að frekari virkni.</div>
-<div class="mapwrap"><div id="map"></div><div class="chips"><span onclick="soon('Örnefni á korti')">💡 Örnefni</span><span onclick="soon('Loftmynd')">💡 Loftmynd</span></div><button id="locate" title="Hvar er ég?">◎</button></div>
+<div class="mapwrap"><div id="map"></div><div class="chips"><span onclick="soon('Örnefni á korti')">💡 Örnefni</span><span id="laybtn" onclick="skiptaKorti()" style="color:var(--green)">🗺️ Kort</span></div><button id="locate" title="Hvar er ég?">◎</button></div>
 <nav>
   <button data-p="leidir" class="on">Leiðir</button>
   <button data-p="bustadur">Bústaðirnir</button>
@@ -3134,9 +3134,14 @@ const map=L.map('map',{zoomControl:false}).setView([64.7005,-21.617],15);
 L.control.zoom({position:'topleft'}).addTo(map);
 // Á netinu: OSM-flísar. Úr file:// (forskoðun) gefur OSM 403, þá CARTO.
 const ONLINE=location.protocol.startsWith('http');
-const tiles=(ONLINE?L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
-  :L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'})).addTo(map);
-let tileFails=0;tiles.on('tileerror',()=>{if(++tileFails===4){tiles.setUrl('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png');tiles.options.maxZoom=17;}});
+const kortLayer=(ONLINE?L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
+  :L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}));
+let tileFails=0;kortLayer.on('tileerror',()=>{if(++tileFails===4){kortLayer.setUrl('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png');kortLayer.options.maxZoom=17;}});
+// Loftmynd (sjálfgefin) – Esri World Imagery
+const loftLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Loftmynd © Esri, Maxar, Earthstar Geographics'});
+let tiles=loftLayer.addTo(map);
+function skiptaKorti(){map.removeLayer(tiles);tiles=(tiles===loftLayer)?kortLayer:loftLayer;tiles.addTo(map);tiles.bringToBack();
+  document.getElementById('laybtn').textContent=(tiles===loftLayer)?'🗺️ Kort':'🛰️ Loftmynd';}
 
 const layers={};let selected=null;
 DATA.trails.forEach(t=>{
